@@ -1,0 +1,119 @@
+/* Realistic Decorated Vertical Corner Pine Garlands */
+
+.festive-garlands {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9991;
+  overflow: hidden;
+}
+
+.festive-garland {
+  position: fixed;
+  top: 58px;
+  width: 126px;
+  height: calc(100vh - 76px);
+  pointer-events: none;
+}
+
+.festive-garland--left {
+  left: -12px;
+}
+
+.festive-garland--right {
+  right: -12px;
+  transform: scaleX(-1);
+}
+
+.festive-garland__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.08) saturate(1.2) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.38));
+  user-select: none;
+}
+
+.festive-garland__leds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.festive-garland-light {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fffbe6;
+  box-shadow:
+    0 0 8px 3px rgba(255, 224, 130, 0.95),
+    0 0 16px 6px rgba(255, 193, 7, 0.6);
+  transform: translate(-50%, -50%);
+  animation: festive-garland-twinkle 0.65s ease-in-out infinite;
+}
+
+@keyframes festive-garland-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+}
+
+.festive-garland-mobile {
+  display: none;
+  position: fixed;
+  top: 58px;
+  width: 28px;
+  height: 55vh;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+
+.festive-garland-mobile--left {
+  left: 0;
+}
+
+.festive-garland-mobile--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 992px) {
+  .festive-garland {
+    width: 86px;
+    height: calc(100vh - 96px);
+  }
+}
+
+@media (max-width: 576px) {
+  .festive-garland {
+    top: 48px;
+    width: 28px;
+    height: 75vh;
+  }
+
+  .festive-garland--left {
+    left: 0;
+  }
+
+  .festive-garland--right {
+    right: 0;
+  }
+
+  .festive-garland__img {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-garland-light {
+    animation: none !important;
+  }
+}

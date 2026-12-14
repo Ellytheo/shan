@@ -1,0 +1,395 @@
+/* Festive Decorations - Snowfall, Twinkling Fairy Lights, Corner Ornaments, Bokeh, Sparkle Trail, Greeting Ribbon & Toggle */
+
+.festive-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  overflow: hidden;
+}
+
+/* --- Coiled Fairy Lights --- */
+.festive-coiled-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  pointer-events: none;
+  z-index: 990;
+}
+
+.festive-coiled-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+}
+
+.festive-fairy-led {
+  position: absolute;
+  width: 9.5px;
+  height: 9.5px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: festive-twinkle 0.65s ease-in-out infinite;
+}
+
+.festive-fairy-led--gold {
+  background: #ffd166;
+  box-shadow:
+    0 0 8px 3px rgba(255, 209, 102, 0.9),
+    0 0 16px 5px rgba(255, 193, 7, 0.5);
+}
+
+.festive-fairy-led--red {
+  background: #ef476f;
+  box-shadow:
+    0 0 8px 3px rgba(239, 71, 111, 0.9),
+    0 0 16px 5px rgba(217, 4, 41, 0.5);
+}
+
+.festive-fairy-led--emerald {
+  background: #06d6a0;
+  box-shadow:
+    0 0 8px 3px rgba(6, 214, 160, 0.9),
+    0 0 16px 5px rgba(6, 214, 160, 0.45);
+}
+
+.festive-fairy-led--warm {
+  background: #fffbe6;
+  box-shadow:
+    0 0 8px 3px rgba(255, 243, 176, 0.95),
+    0 0 16px 5px rgba(255, 214, 102, 0.55);
+}
+
+.festive-bulb {
+  position: relative;
+  width: 10px;
+  height: 14px;
+  margin-top: 6px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: festive-twinkle 2.4s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.festive-bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 5px;
+  background: #2c2c2c;
+  border-radius: 2px 2px 0 0;
+}
+
+.festive-bulb--gold {
+  background: #ffd166;
+  box-shadow: 0 0 8px 2px rgba(255, 209, 102, 0.75);
+}
+
+.festive-bulb--red {
+  background: #ef476f;
+  box-shadow: 0 0 8px 2px rgba(239, 71, 111, 0.7);
+}
+
+.festive-bulb--emerald {
+  background: #06d6a0;
+  box-shadow: 0 0 8px 2px rgba(6, 214, 160, 0.7);
+}
+
+.festive-bulb--warm {
+  background: #fff3b0;
+  box-shadow: 0 0 8px 2px rgba(255, 243, 176, 0.8);
+}
+
+@keyframes festive-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+}
+
+/* --- Corner Swaying Ornaments --- */
+.festive-ornament {
+  position: fixed;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 9991;
+  transform-origin: top center;
+  animation: festive-sway 4.5s ease-in-out infinite;
+}
+
+.festive-ornament--left {
+  left: 18px;
+}
+
+.festive-ornament--right {
+  right: 18px;
+  animation-delay: -2.2s;
+}
+
+.festive-ornament__string {
+  width: 1.5px;
+  height: 26px;
+  background: linear-gradient(to bottom, rgba(212, 175, 55, 0.4), rgba(212, 175, 55, 0.9));
+}
+
+.festive-ornament__bauble {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #ffe699, #d4af37 55%, #8a6d1c 100%);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.45);
+  position: relative;
+}
+
+.festive-ornament--right .festive-ornament__bauble {
+  background: radial-gradient(circle at 32% 30%, #ff8fa3, #d90429 58%, #780000 100%);
+  box-shadow: 0 4px 12px rgba(217, 4, 41, 0.4);
+}
+
+.festive-ornament__bauble::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 5px;
+  background: #d4af37;
+  border-radius: 2px 2px 0 0;
+}
+
+@keyframes festive-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .festive-ornament--left {
+    left: 10px;
+  }
+
+  .festive-ornament--right {
+    right: 10px;
+  }
+
+  .festive-ornament__string {
+    height: 16px;
+  }
+
+  .festive-ornament__bauble {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* --- Floating Golden Bokeh --- */
+.festive-bokeh {
+  position: fixed;
+  bottom: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 215, 115, 0.35) 0%, rgba(255, 209, 102, 0) 70%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: festive-bokeh-rise linear infinite;
+}
+
+@keyframes festive-bokeh-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(var(--bokeh-drift, 20px), -110vh, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* --- Snowfall --- */
+.festive-snowflake {
+  position: fixed;
+  top: -24px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 6px rgba(200, 225, 255, 0.6);
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-name: festive-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes festive-snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  90% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 30px), 105vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* --- Interactive Sparkle Cursor Trail --- */
+.festive-sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9993;
+  color: #ffd166;
+  text-shadow:
+    0 0 10px rgba(255, 209, 102, 0.95),
+    0 0 20px rgba(255, 193, 7, 0.7);
+  font-size: 18px;
+  transform: translate(-50%, -50%);
+  animation: festive-sparkle-fade 0.75s ease-out forwards;
+}
+
+@keyframes festive-sparkle-fade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -85%) scale(1.25) rotate(90deg);
+  }
+}
+
+/* --- Dismissible Holiday Greeting Ribbon --- */
+.festive-ribbon {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9992;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(110deg, rgba(139, 14, 34, 0.92), rgba(20, 72, 45, 0.92), rgba(139, 14, 34, 0.92));
+  border: 1.5px solid rgba(255, 209, 102, 0.75);
+  backdrop-filter: blur(8px);
+  color: #fff8e7;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.35),
+    0 0 18px rgba(255, 209, 102, 0.25);
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.festive-ribbon__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 209, 102, 0.6);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.festive-ribbon__close:hover {
+  background: #ffd166;
+  color: #1f2937;
+  transform: scale(1.1);
+}
+
+/* --- Toggle Button --- */
+.festive-toggle-btn {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9992;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(20, 24, 28, 0.82);
+  backdrop-filter: blur(8px);
+  color: #f8f9fa;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.festive-toggle-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(20, 24, 28, 0.94);
+  border-color: rgba(255, 209, 102, 0.8);
+}
+
+.festive-toggle-btn:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 2px;
+}
+
+@media (max-width: 576px) {
+  .festive-toggle-btn {
+    bottom: 14px;
+    left: 14px;
+    padding: 6px 11px;
+    font-size: 0.76rem;
+  }
+
+  .festive-ribbon {
+    bottom: 62px;
+    font-size: 0.72rem;
+    padding: 5px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-snowflake,
+  .festive-bulb,
+  .festive-ornament,
+  .festive-bokeh,
+  .festive-sparkle {
+    animation: none !important;
+  }
+}

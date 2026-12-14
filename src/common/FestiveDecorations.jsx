@@ -3,6 +3,7 @@ import './FestiveDecorations.css';
 import PineGarlands from './PineGarlands';
 
 const RIBBON_DISMISSED_KEY = 'shanvilla_festive_ribbon_dismissed_v2';
+const FESTIVE_END_DATE = new Date('2027-01-10T00:00:00').getTime();
 const BULB_COLORS = ['gold', 'red', 'emerald', 'warm'];
 const SNOWFLAKE_CHARS = ['❄', '❅', '❆', '•'];
 const SPARKLE_CHARS = ['✦', '✧', '✨', '⋆'];
@@ -67,7 +68,25 @@ function createBokeh(count = 14) {
 }
 
 export default function FestiveDecorations() {
-  const enabled = true;
+  const [enabled, setEnabled] = useState(() => Date.now() < FESTIVE_END_DATE);
+
+  useEffect(() => {
+    const remaining = FESTIVE_END_DATE - Date.now();
+    if (remaining <= 0) {
+      setEnabled(false);
+      return undefined;
+    }
+
+    const MAX_TIMEOUT = 2147483647;
+    const delay = Math.min(remaining, MAX_TIMEOUT);
+    const timer = setTimeout(() => {
+      if (Date.now() >= FESTIVE_END_DATE) {
+        setEnabled(false);
+      }
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [enabled]);
 
   const [ribbonVisible, setRibbonVisible] = useState(() => {
     try {
@@ -115,7 +134,11 @@ export default function FestiveDecorations() {
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', handlePointerMove);
+    if (!seasonActive) {
+    return null;
+  }
+
+  return () => window.removeEventListener('pointermove', handlePointerMove);
   }, [enabled]);
 
   const dismissRibbon = () => {
@@ -126,6 +149,10 @@ export default function FestiveDecorations() {
       // Ignore storage errors
     }
   };
+
+  if (!seasonActive) {
+    return null;
+  }
 
   return (
     <>
