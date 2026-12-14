@@ -129,7 +129,7 @@ const Button = styled.button`
   &:hover {
     background: linear-gradient(45deg, #ffd166, #4ecdc4);
     box-shadow: 0 8px 30px rgba(78, 205, 196, 0.7);
-    transform: scale(1.1);
+    transform: scale(1.12);
 
     svg {
       transform: translateX(6px);
@@ -138,9 +138,9 @@ const Button = styled.button`
   }
 
   @media (max-width: 480px) {
-    width: 100%;
+    width: auto; max-width: 100%;
     justify-content: center;
-    padding: 18px 0;
+    padding: 12px 20px; font-size: 0.92rem; gap: 8px;
   }
 `;
 

@@ -110,7 +110,7 @@ const css = `
     font-family: 'Playfair Display', serif;
     font-size: 50px;
     font-weight: 700;
-    color: #0F8F46;
+    color: #064e26;
     letter-spacing: 0.75px;
     line-height: 1;
   }
@@ -232,9 +232,9 @@ const css = `
   /* ── HAMBURGER ── */
   .sv-nav__hamburger {
     display: none;
-    background: transparent;
+    position: relative; z-index: 1002; background: rgba(255, 255, 255, 0.92); border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
     border: none;
-    color: #0F8F46;
+    color: #064e26;
     font-size: 32px;
     cursor: pointer;
     padding: 4px 8px;
@@ -308,7 +308,7 @@ const css = `
     align-items: center;
     gap: 10px;
     transition: color 0.2s ease, padding-left 0.2s ease;
-    background: transparent;
+    position: relative; z-index: 1002; background: rgba(255, 255, 255, 0.92); border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
     text-shadow: 0 1px 2px rgba(255,255,255,0.8);
   }
 
@@ -341,7 +341,7 @@ const css = `
       filter: drop-shadow(0 0 12px rgba(135,206,250,0.7)) drop-shadow(0 0 20px rgba(173,216,230,0.5));
     }
     .sv-nav__link:hover {
-      color: #0F8F46;
+      color: #064e26;
       transform: translateY(-2px);
     }
     .sv-nav__link:hover::after {
@@ -352,7 +352,7 @@ const css = `
       transform: scale(1.1);
     }
     .sv-nav__drawer-link:hover {
-      color: #0F8F46;
+      color: #064e26;
       padding-left: 14px;
       background: rgba(15,143,70,0.05);
     }

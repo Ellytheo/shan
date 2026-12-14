@@ -22,12 +22,14 @@ import ProtectedRoute from './common/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import ErrorBoundary from './common/ErrorBoundary';
 import NotFound from './components/NotFound';
+import FestiveDecorations from './common/FestiveDecorations';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
 function AppContent() {
   return (
     <>
+      <FestiveDecorations />
       <Navbar />
       <div className="App">
         <Home />

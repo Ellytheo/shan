@@ -1,10 +1,21 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp, FaTimes } from "react-icons/fa";
 
 const WhatsAppWidget = () => {
   const [showTooltip, setShowTooltip] = useState(true);
   const [closeBtnHovered, setCloseBtnHovered] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 576px)").matches : false
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const mq = window.matchMedia("(max-width: 576px)");
+    const onChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   // International format for +254 742 682580
   const whatsappUrl = "https://wa.me/254111427894?text=Hi%20Shanvilla%20Resort,%20I'd%20like%20to%20inquire%20about%20a%20booking.";
@@ -15,7 +26,7 @@ const WhatsAppWidget = () => {
   };
 
   return (
-    <div style={styles.container}>
+    <div style={{ ...styles.container, right: isMobile ? 24 : 112 }}>
       <AnimatePresence>
         {showTooltip && (
           <motion.div
@@ -67,8 +78,8 @@ const WhatsAppWidget = () => {
 const styles = {
   container: {
     position: "fixed",
-    bottom: 90,
-    right: 24,
+    bottom: 28,
+    right: 84,
     zIndex: 2000,
     display: "flex",
     flexDirection: "column",
