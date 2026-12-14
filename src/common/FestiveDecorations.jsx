@@ -2,8 +2,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import './FestiveDecorations.css';
 import PineGarlands from './PineGarlands';
 
-const STORAGE_KEY = 'shanvilla_festive_enabled';
-const RIBBON_DISMISSED_KEY = 'shanvilla_festive_ribbon_dismissed';
+const RIBBON_DISMISSED_KEY = 'shanvilla_festive_ribbon_dismissed_v2';
 const BULB_COLORS = ['gold', 'red', 'emerald', 'warm'];
 const SNOWFLAKE_CHARS = ['❄', '❅', '❆', '•'];
 const SPARKLE_CHARS = ['✦', '✧', '✨', '⋆'];
@@ -68,14 +67,7 @@ function createBokeh(count = 14) {
 }
 
 export default function FestiveDecorations() {
-  const [enabled, setEnabled] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved === null ? true : saved === 'true';
-    } catch {
-      return true;
-    }
-  });
+  const enabled = true;
 
   const [ribbonVisible, setRibbonVisible] = useState(() => {
     try {
@@ -125,18 +117,6 @@ export default function FestiveDecorations() {
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     return () => window.removeEventListener('pointermove', handlePointerMove);
   }, [enabled]);
-
-  const toggleFestive = () => {
-    setEnabled((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem(STORAGE_KEY, String(next));
-      } catch {
-        // Ignore storage errors
-      }
-      return next;
-    });
-  };
 
   const dismissRibbon = () => {
     setRibbonVisible(false);
@@ -235,7 +215,7 @@ export default function FestiveDecorations() {
           {ribbonVisible && (
             <div className="festive-ribbon" role="status">
               <span aria-hidden="true">✨</span>
-              <span>Season&apos;s Greetings from Shanvilla — Wishing you a joyful stay</span>
+              <span>Warmest Holiday Wishes from Shanvilla. Cozy stays, glowing nights &amp; timeless memories</span>
               <button
                 type="button"
                 className="festive-ribbon__close"

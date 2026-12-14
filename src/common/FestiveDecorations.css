@@ -312,17 +312,28 @@
 }
 
 .festive-ribbon__close {
-  background: none;
-  border: none;
-  color: rgba(255, 248, 231, 0.75);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 209, 102, 0.6);
+  color: #ffffff;
   cursor: pointer;
   font-size: 1rem;
+  font-weight: 700;
   line-height: 1;
-  padding: 0 2px;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .festive-ribbon__close:hover {
-  color: #ffd166;
+  background: #ffd166;
+  color: #1f2937;
+  transform: scale(1.1);
 }
 
 /* --- Toggle Button --- */
