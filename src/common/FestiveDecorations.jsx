@@ -215,7 +215,7 @@ export default function FestiveDecorations() {
           {ribbonVisible && (
             <div className="festive-ribbon" role="status">
               <span aria-hidden="true">✨</span>
-              <span>Warmest Holiday Wishes from Shanvilla. Cozy stays, glowing nights &amp; timeless memories</span>
+              <span>Wishing You Joyful Holidays & a Prosperous New Year </span>
               <button
                 type="button"
                 className="festive-ribbon__close"
